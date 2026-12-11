@@ -121,7 +121,7 @@ export default function ChartFlow({ onClose }: { onClose: () => void }) {
                   </button>
                 ))}
               </div>
-              <div className="opts" style={{ marginTop: 10, gridTemplateColumns: "1fr" }}>
+              <div className="opts one">
                 <button type="button" aria-pressed={hour === "unknown"} onClick={() => setHour("unknown")}>唔知道幾點</button>
               </div>
               {hour === "unknown" && <div className="warn">時辰會影響成張盤,唔知時辰排唔到準確嘅命盤。可以問吓屋企人,或者揀最接近嘅時辰。</div>}
@@ -157,21 +157,21 @@ export default function ChartFlow({ onClose }: { onClose: () => void }) {
                   return (
                     <button key={p.branch} type="button" aria-pressed={p === sel} style={{ gridRow: r, gridColumn: c }} onClick={() => setPal(i)}>
                       <b>
-                        {p.major.length ? p.major.map((s, j) => <span key={s.name}>{j > 0 && <br />}<StarName s={s} /></span>) : <span style={{ opacity: 0.6 }}>空宮</span>}
+                        {p.major.length ? p.major.map((s, j) => <span key={s.name}>{j > 0 && <br />}<StarName s={s} /></span>) : <span className="empty">空宮</span>}
                       </b>
                       <span>{p.name}{p.isBody && " 身"}</span>
                     </button>
                   );
                 })}
                 <div className="c">
-                  <b style={{ fontSize: 18, color: "#fff" }}>
-                    {sel.name}<span style={{ fontSize: 13, color: "var(--lav)" }}> {sel.stem}{sel.branch}</span>
+                  <b>
+                    {sel.name}<span> {sel.stem}{sel.branch}</span>
                   </b>
                   <span>{sel.major.length ? sel.major.map((s) => s.name).join("、") : "空宮,借對宮"}</span>
                   <span>{sel.minor.join("、")}</span>
                 </div>
               </div>
-              <p className="fnote" style={{ margin: "-4px 0 12px" }}>排盤由 iztro 程式計算,未做真太陽時校正 <Ph /></p>
+              <p className="fnote chart-note">排盤由 iztro 程式計算,未做真太陽時校正 <Ph /></p>
               <div className="tease">
                 <b>{sel.name}點解讀?</b>
                 <span>報告會用廣東話逐粒星講,例如佢對你性格、事業、感情有咩影響。</span>
@@ -194,7 +194,7 @@ export default function ChartFlow({ onClose }: { onClose: () => void }) {
                 ))}
               </div>
               <button className="next" disabled>付款(未開通)</button>
-              <p className="fnote" style={{ marginTop: 8 }}>價錢暫定;付款同交付方式未定 <Ph /></p>
+              <p className="fnote plan-note">價錢暫定;付款同交付方式未定 <Ph /></p>
             </>
           )}
         </div>

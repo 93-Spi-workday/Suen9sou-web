@@ -107,14 +107,14 @@ export default function Home() {
               <MiniChart label={x.label} on={x.soon ? ["未"] : ["酉"]} />
               <span className="tag">{x.tag}</span>
               <h2>{x.title}</h2>
-              <span style={{ color: "var(--lav)", fontSize: 15, marginBottom: 14 }}>{x.sub}</span>
+              <span className="sub">{x.sub}</span>
               <span className="foot">
                 <span />
                 <span className="go">{x.go}{x.soon && <> <Ph /></>}</span>
               </span>
             </>
           );
-          if (x.href) return <a key={x.id} className={cls} href={x.href} style={{ textDecoration: "none" }}>{inner}</a>;
+          if (x.href) return <a key={x.id} className={cls} href={x.href}>{inner}</a>;
           return (
             <button key={x.id} type="button" className={cls} aria-disabled={x.soon || undefined} onClick={() => !x.soon && setFlowOpen(true)}>
               {inner}
@@ -140,7 +140,7 @@ export default function Home() {
           <span className="seal">樣本</span>
           <h4>命宮:天相獨坐</h4>
           <p>為人圓融、重承諾,識得照顧人同處理人際關係。比較被動,做決定前習慣睇人哋意見,要刻意練習自己拍板。</p>
-          <p style={{ marginTop: 10, fontWeight: 700, color: "#4a1fb8" }}>睇完整樣本報告</p>
+          <p className="more">睇完整樣本報告</p>
         </a>
       </section>
 
