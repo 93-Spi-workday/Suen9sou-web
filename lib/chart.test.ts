@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import { computeChart, validateInput } from "./chart";
+
+describe("computeChart", () => {
+  // 示範盤:1993-06-19 15:50 男(申時),已人手核過 14 主星
+  const c = computeChart({ date: "1993-06-19", hourIndex: 8, gender: "男" });
+  const by = (n: string) => c.palaces.find((p) => p.name === n)!;
+  const majors = (n: string) => by(n).major.map((s) => s.name);
+
+  it("命宮在酉,天相獨坐", () => {
+    expect(by("命宮").branch).toBe("酉");
+    expect(majors("命宮")).toEqual(["天相"]);
+  });
+  it("身宮在官祿(丑)", () => {
+    const body = c.palaces.find((p) => p.isBody)!;
+    expect(body.name).toBe("官祿");
+    expect(body.branch).toBe("丑");
+  });
+  it("木三局,紫微在亥", () => {
+    expect(c.fiveElements).toBe("木三局");
+    expect(c.palaces.find((p) => p.major.some((s) => s.name === "紫微"))!.branch).toBe("亥");
+  });
+  it("十四主星位置", () => {
+    expect(majors("遷移")).toEqual(["廉貞", "破軍"]);
+    expect(majors("財帛")).toEqual(["天府"]);
+    expect(majors("子女")).toEqual(["天同", "太陰"]);
+    expect(majors("夫妻")).toEqual(["武曲", "貪狼"]);
+    expect(majors("兄弟")).toEqual(["太陽", "巨門"]);
+    expect(majors("父母")).toEqual(["天機", "天梁"]);
+    expect(majors("福德")).toEqual(["紫微", "七殺"]);
+    expect(c.palaces.reduce((n, p) => n + p.major.length, 0)).toBe(14);
+  });
+  it("生年四化(癸):破軍祿、巨門權、太陰科、貪狼忌", () => {
+    const all = c.palaces.flatMap((p) => p.major);
+    const m = Object.fromEntries(all.filter((s) => s.mutagen).map((s) => [s.mutagen, s.name]));
+    expect(m).toEqual({ 祿: "破軍", 權: "巨門", 科: "太陰", 忌: "貪狼" });
+  });
+});
+
+describe("validateInput", () => {
+  it("拒絕唔存在嘅日子", () => expect(() => validateInput({ date: "2023-02-30", hourIndex: 0, gender: "男" })).toThrow());
+  it("拒絕錯誤時辰", () => expect(() => validateInput({ date: "2000-01-01", hourIndex: 13, gender: "男" })).toThrow());
+  it("拒絕錯誤性別", () => expect(() => validateInput({ date: "2000-01-01", hourIndex: 1, gender: "x" })).toThrow());
+});

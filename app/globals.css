@@ -1,0 +1,116 @@
+/* VOICE: 香港打工仔傾偈咁講命理,抵死但唔玄
+   IDEA: 一個深夜打開嘅紫微 app:海報式報告貨架,撳入去一步一步排盤
+   PICTURE: 左右掃嘅報告海報,每張係一個大楷書標題加一張迷你命盤
+   COLOUR and TYPE: 夜紫 #120a24 底,紫微紫 #4a1fb8 海報,牛油黃 #ffd84d 主按鈕,印泥紅 #d93a2b 只用喺印;霞鶩文楷 TC 標題,Noto Sans TC 內文
+   LAYOUT: 手機闊度嘅 app 欄置中,頂部標誌同分類,底部分頁列;排盤流程係全屏一題一頁 */
+:root{color-scheme:dark;--night:#120a24;--night2:#1c1036;--card:#24164a;--violet:#4a1fb8;--cell:#5b31c9;--lav:#cfc2ff;--mute:#b3a8d6;--yolk:#ffd84d;--seal:#d93a2b;--ink:#f4f0ff;--line:#3a2a66}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#0b0618;color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,.kai{font-family:"LXGW WenKai TC","Kaiti TC","DFKai-SB","Noto Serif TC",serif;font-weight:700;margin:0;line-height:1.15;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+.ph{display:inline-block;background:var(--yolk);color:#3b2a00;font-size:12px;font-weight:700;padding:0 6px;border-radius:4px;white-space:nowrap;line-height:1.7;vertical-align:1px}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--night);position:relative;padding-bottom:96px;box-shadow:0 0 0 1px #1f1440}
+/* top */
+.top{position:sticky;top:0;z-index:5;background:rgba(18,10,36,.94);backdrop-filter:blur(8px);padding:10px 16px 0}
+.bar{display:flex;align-items:center;gap:10px;height:48px}
+.logo{font-family:"LXGW WenKai TC",serif;font-weight:700;font-size:26px;text-decoration:none;line-height:1}
+.logo small{font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--mute);font-weight:500;margin-left:8px}
+.bar .ig{margin-left:auto;font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:transparent;color:var(--mute);font-size:16px;padding:8px 14px;border-radius:999px;min-height:40px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--card);color:#fff;box-shadow:inset 0 0 0 1.5px #5a46a0}
+.notice{font-size:13px;color:#3b2a00;background:var(--yolk);text-align:center;padding:5px 12px}
+/* posters */
+.shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 4px;scrollbar-width:none}
+.poster{flex:0 0 86%;scroll-snap-align:center;aspect-ratio:3/3.7;border-radius:20px;background:var(--violet);position:relative;overflow:hidden;display:flex;flex-direction:column;padding:20px;cursor:pointer;border:0;text-align:left;color:#fff}
+.poster.alt{background:#2b1466}.poster.soon{background:#2a2142;cursor:default}
+.poster .idx{position:absolute;top:14px;right:14px;font-size:13px;background:rgba(0,0,0,.35);padding:2px 10px;border-radius:999px}
+.poster .mini{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;width:52%;aspect-ratio:1;margin:8px 0 0;opacity:.95}
+.poster .mini i{background:rgba(255,255,255,.12);border-radius:4px}
+.poster .mini i.on{background:var(--yolk)}
+.poster .mini b{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;font:700 clamp(15px,4.4vw,22px) "LXGW WenKai TC",serif;color:#fff;white-space:nowrap}
+.poster .tag{font-size:14px;color:var(--lav);margin-top:auto}
+.poster h2{font-size:clamp(34px,10vw,50px);margin:4px 0 10px}
+.poster .foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.poster .price{font:700 28px "LXGW WenKai TC",serif;white-space:nowrap}
+.poster .price small{font-size:14px;margin-right:2px}
+.poster .go{background:var(--yolk);color:#1a1033;font-weight:700;border-radius:12px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+.poster.soon .go{background:transparent;color:var(--mute);border:1.5px solid var(--line)}
+.dots{display:flex;justify-content:center;gap:6px;padding:10px 0 4px}
+.dots span{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots span.on{background:var(--yolk);width:20px;border-radius:4px}
+/* sections */
+.sec{padding:28px 16px 8px}
+.sec .k{font-size:13px;color:var(--mute)}
+.sec h3{font-size:24px;margin:2px 0 14px}
+.rail{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.ep{flex:0 0 46%;background:var(--card);border-radius:16px;padding:14px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.ep .st{font:700 30px/1.1 "LXGW WenKai TC",serif;writing-mode:vertical-rl;height:5.2em;align-self:flex-start;color:var(--yolk)}
+.ep .hk{font-size:14px;color:var(--lav);line-height:1.5;margin-top:auto}
+.how{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.how li{counter-increment:s;background:var(--night2);border-radius:14px;padding:14px 14px 14px 58px;position:relative}
+.how li::before{content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--violet);font:700 18px/32px "LXGW WenKai TC",serif;text-align:center}
+.how b{display:block}.how span{color:var(--mute);font-size:15px}
+.sample{display:block;background:#fff;color:#1a1033;border-radius:18px;padding:18px;text-decoration:none;position:relative}
+.sample h4{margin:0 0 6px;font:700 20px "LXGW WenKai TC",serif}
+.sample p{margin:0;font-size:15px;color:#4a3f6b}
+.sample .seal{position:absolute;right:14px;top:-12px;transform:rotate(-8deg);border:2.5px solid var(--seal);color:var(--seal);background:#fff;font:700 15px "LXGW WenKai TC",serif;padding:0 8px;border-radius:5px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:48px}
+details p{color:var(--mute);margin:0 0 14px;font-size:15px}
+.foot-note{color:var(--mute);font-size:13px;padding:24px 16px 8px}
+/* bottom nav */
+.nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(492px,calc(100% - 24px));z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(36,22,74,.96);border:1px solid #3a2a66;border-radius:22px;padding:6px;backdrop-filter:blur(8px)}
+.nav a,.nav button{background:transparent;border:0;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);padding:6px 0;border-radius:16px;min-height:52px;cursor:pointer;justify-content:center}
+.nav .on{background:#3a2577;color:#fff}
+.nav svg{width:22px;height:22px}
+.nav .cta{background:var(--yolk);color:#1a1033;font-weight:700}
+/* funnel */
+.flow{position:fixed;inset:0;z-index:20;background:#0b0618}
+.fbox{max-width:520px;margin:0 auto;height:100%;background:var(--night);display:flex;flex-direction:column;padding:12px 18px 20px;overflow-y:auto}
+.fhead{display:flex;align-items:center;gap:10px;min-height:48px}
+.fhead button{background:transparent;border:0;font-size:15px;color:var(--mute);min-height:44px;padding:0 6px;cursor:pointer}
+.prog{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--yolk);transition:width .3s}
+.fnote{font-size:12.5px;color:var(--mute);text-align:center;margin:2px 0 0}
+.fart{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:16px 0}
+.fart .mini{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:4px;width:min(240px,60vw,30vh);aspect-ratio:1}
+.fart .mini i{background:var(--card);border-radius:6px;transition:background .4s}
+.fart .mini i.on{background:var(--cell)}.fart .mini i.me{background:var(--yolk)}
+.fart .mini b{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;font:700 clamp(14px,3vh,24px) "LXGW WenKai TC",serif;color:var(--lav);text-align:center;line-height:1.2}
+.q{padding-top:8px}
+.fart[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.fart .mini i{transition:none}}
+.q h2{font-size:clamp(30px,8vw,40px);margin-bottom:8px}
+.q p.sub{color:var(--mute);margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{background:var(--card);border:1.5px solid var(--line);border-radius:14px;min-height:56px;font-size:17px;cursor:pointer;padding:8px}
+.opts button[aria-pressed=true]{background:var(--yolk);color:#1a1033;border-color:var(--yolk);font-weight:700}
+.opts.hours{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.hours button{font-size:15px;line-height:1.3;min-height:60px}
+.opts.hours small{display:block;font-size:12px;opacity:.75}
+.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:4px;margin-bottom:12px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#fff;color:#1a1033;font-weight:700}
+input[type=date]{width:100%;font-size:20px;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:#fff;min-height:56px;color-scheme:dark}
+.next{margin-top:18px;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--yolk);color:#1a1033;font-weight:700;font-size:18px;cursor:pointer}
+.next:disabled{background:var(--card);color:var(--mute);cursor:not-allowed}
+.warn{background:#3a1d1d;border:1px solid #7a3530;color:#ffd5d0;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.pchart{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:64px;gap:3px;margin:14px 0}
+.pchart{grid-auto-rows:minmax(70px,auto)}
+.pchart button{background:var(--cell);border:0;border-radius:6px;padding:5px 6px;font-size:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer;color:#fff;gap:2px}
+.pchart button[aria-pressed=true]{background:var(--yolk);color:#1a1033}
+.pchart button i{font-style:normal;font:700 10px "Noto Sans TC";background:#fff;color:var(--violet);border-radius:3px;padding:0 2px;margin-left:2px;vertical-align:2px}
+.pchart button[aria-pressed=true] i{background:var(--violet);color:#fff}
+.pchart .c{grid-column:2/4;grid-row:2/4;background:#2b1466;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--lav);padding:6px;gap:2px}
+.pchart b{font:700 14px/1.25 "LXGW WenKai TC",serif}
+.tease{background:var(--night2);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--lav)}
+.tease b{display:block;color:#fff;margin-bottom:2px}
+.tease .fade{filter:blur(4px);user-select:none}
+.plans{display:grid;gap:10px}
+.plan{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;min-height:64px}
+.plan[aria-pressed=true]{border-color:var(--yolk);box-shadow:inset 0 0 0 1.5px var(--yolk)}
+.plan .pr{margin-left:auto;font:700 24px "LXGW WenKai TC",serif;white-space:nowrap}
+.plan span{display:block;font-size:13.5px;color:var(--mute)}
+@media(min-width:900px){body{background:#0b0618}.app{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
