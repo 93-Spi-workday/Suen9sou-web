@@ -1,6 +1,6 @@
 ---
 name: 算九數 suen9sou
-description: "宣紙同墨。首屏一個自己砌嘅「九」字，全站得墨色同淡墨，印泥紅只出現喺品牌印一處；命盤係墨線 4x4 十二宮格，時辰用一條拖得嘅 24 小時尺。"
+description: "宣紙同墨。首屏一個自己砌嘅「九」字，全站得墨色同淡墨，印泥紅只出現喺品牌標誌一處；命盤係墨線 4x4 十二宮格，時辰用一條拖得嘅 24 小時尺。"
 colors:
   paper: "#f8f5ee"
   paper-2: "#efebe2"
@@ -10,7 +10,6 @@ colors:
   ink-3: "#6a655d"
   wash: "#d9d3c7"
   seal: "#a5342b"
-  on-seal: "#fbf3ea"
 typography:
   display:   { fontFamily: "Noto Serif TC", fontSize: "clamp(40px,4.6vw,68px) / 34px 手機", fontWeight: 900, lineHeight: 1.25 }
   heading:   { fontFamily: "Noto Serif TC", fontSize: "clamp(30px,3.2vw,46px)", fontWeight: 900, lineHeight: 1.3 }
@@ -20,7 +19,7 @@ typography:
   small:     { fontFamily: "Noto Serif TC", fontSize: "14–15px", fontWeight: 400 }
   micro:     { fontFamily: "Noto Serif TC", fontSize: 12px, fontWeight: 400, note: "只限命盤格入面嘅輔星同干支" }
 spacing: { section: "140px / 88px 手機", gutter: "56px / 32px ≤1100 / 20px ≤760", max: 1280px, bar: "76px / 64px 手機" }
-rounded: { all: 2px, seal: 3px, dot: 50% }
+rounded: { all: 2px, dot: 50% }
 ---
 
 # 算九數 DESIGN.md
@@ -51,7 +50,7 @@ rounded: { all: 2px, seal: 3px, dot: 50% }
 | `ink-2` #4a4640 | 內文、細線 | 濃淡墨 |
 | `ink-3` #6a655d | 最淡嘅字（對 `paper` 對比 >5:1）| 淡墨 |
 | `wash` #d9d3c7 | 分隔線、停用按鈕底 | 水洗線，唔用嚟寫字 |
-| `seal` #a5342b | **只用喺頂欄品牌印** | IG Reels 封面嘅印章紅 |
+| `seal` #a5342b | **只用喺品牌標誌「盤中九」**（頂欄、分頁圖示）| IG Reels 封面嘅印章紅 |
 
 規矩：
 - 印泥紅全站只出現一次。唔好用佢做按鈕、強調、錯誤或者四化。
@@ -88,7 +87,7 @@ rounded: { all: 2px, seal: 3px, dot: 50% }
 
 ## Shapes
 
-- 圓角全站 2px，即係幾乎方。品牌印 3px。
+- 圓角全站 2px，即係幾乎方。
 - 圓形只用喺時辰尺嘅把手同流程嘅節點。
 - 九字筆畫有頓筆同出鋒，但係幾何化，唔扮真毛筆。
 
@@ -97,7 +96,7 @@ rounded: { all: 2px, seal: 3px, dot: 50% }
 - **btn（主要）**：墨底紙字，52px 高（細版 44px），字距 .12em。每屏最多一粒。
 - **btn.ghost（次要）**：透明底墨框。
 - **btn[disabled]**：`wash` 底 `ink-3` 字。
-- **seal**：44px 方印，紅底，「九」大字佔右邊，「算」「數」細字疊喺左邊。
+- **Logo「盤中九」**（`components/Logo.tsx`、`app/icon.svg`）：紅色 4×4 命盤格，中間 2×2 留空放自己砌嘅「九」，紙色底。Spi 2026-12-11 揀（方案 C，轉紅色）。頂欄 44px；方案頁喺 project files `website/logo/options.html`。
 - **Glyph**：首屏九字。hover 右邊其中一筆說明，另一筆會變淡（`wash`）。尊重 reduced-motion。
 - **ShichenRuler**：大時辰字＋鐘數＋範圍；尺可以拖、撳、用方向鍵（±10 分鐘，Shift ±1 粒鐘，PageUp/Down ±2 粒鐘）；下面有鐘數輸入。子時會講早子／晚子。`compact` 版用喺排盤流程。
 - **PalaceChart**：4x4 墨線格，每格主星直排喺右上、輔星喺左上、干支左下、宮名右下；揀咗嘅格墨底紙字。中間 2x2 放基本資料。手機收起輔星同干支。

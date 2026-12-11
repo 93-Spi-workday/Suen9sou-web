@@ -5,6 +5,7 @@ import { useState } from "react";
 import { PALACE_MEANING } from "@/lib/grid";
 import { SAMPLE } from "@/lib/sample";
 import Glyph from "./Glyph";
+import Logo from "./Logo";
 import PalaceChart, { describePalace } from "./PalaceChart";
 import Ph from "./Placeholder";
 import ShichenRuler from "./ShichenRuler";
@@ -43,7 +44,7 @@ export default function Home() {
       <header className="top">
         <div className="wrap bar">
           <a className="brand" href="#top" aria-label="算九數 首頁">
-            <span className="seal" aria-hidden="true"><span>九</span><span>算</span><span>數</span></span>
+            <Logo />
             <span><b>算九數</b><small>廣東話紫微斗數</small></span>
           </a>
           <nav aria-label="主選單">
