@@ -42,3 +42,30 @@ describe("validateInput", () => {
   it("拒絕錯誤時辰", () => expect(() => validateInput({ date: "2000-01-01", hourIndex: 13, gender: "男" })).toThrow());
   it("拒絕錯誤性別", () => expect(() => validateInput({ date: "2000-01-01", hourIndex: 1, gender: "x" })).toThrow());
 });
+
+import { clockToHourIndex, shichenOf } from "./grid";
+import { SAMPLE } from "./sample";
+
+describe("時辰換算", () => {
+  it("鐘數對返 iztro index", () => {
+    expect(clockToHourIndex(0)).toBe(0); // 00:00 早子
+    expect(clockToHourIndex(59)).toBe(0);
+    expect(clockToHourIndex(60)).toBe(1); // 01:00 丑
+    expect(clockToHourIndex(950)).toBe(8); // 15:50 申
+    expect(clockToHourIndex(1379)).toBe(11); // 22:59 亥
+    expect(clockToHourIndex(1380)).toBe(12); // 23:00 晚子
+  });
+  it("時辰名同範圍", () => {
+    expect(shichenOf(950)).toEqual({ i: 8, name: "申", start: 900, end: 1020 });
+    expect(shichenOf(1400).name).toBe("子");
+    expect(shichenOf(30).name).toBe("子");
+  });
+});
+
+describe("首頁示範盤", () => {
+  it("同 iztro 排出嚟一樣", () => {
+    const c = computeChart({ date: "1993-06-19", hourIndex: 8, gender: "男" });
+    const pick = (x: typeof c) => x.palaces.map((q) => [q.name, q.branch, q.isBody, q.major.map((s) => s.name + (s.mutagen ?? "")).join()]);
+    expect(pick(SAMPLE)).toEqual(pick(c));
+  });
+});

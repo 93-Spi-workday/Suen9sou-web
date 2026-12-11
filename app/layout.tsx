@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "用廣東話講紫微斗數。免費排你個十二宮命盤,想知點解讀再攞報告。",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#120a24" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f5ee" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -16,7 +16,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap"
           rel="stylesheet"
         />
       </head>

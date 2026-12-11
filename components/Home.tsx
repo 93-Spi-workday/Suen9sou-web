@@ -1,190 +1,171 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
-import MiniChart from "./MiniChart";
+import { useState } from "react";
+import { PALACE_MEANING } from "@/lib/grid";
+import { SAMPLE } from "@/lib/sample";
+import Glyph from "./Glyph";
+import PalaceChart, { describePalace } from "./PalaceChart";
 import Ph from "./Placeholder";
+import ShichenRuler from "./ShichenRuler";
 
-// 排盤程式(iztro)比較大,撳「排盤」先載入
+// 排盤程式(iztro)比較大，撳「免費排盤」先載入
 const ChartFlow = dynamic(() => import("./ChartFlow"), { ssr: false });
 
-const SAMPLE_URL = "https://claude.ai/artifact/7nwgPurbYgfTnaj6Fs796D";
 const IG_URL = "https://www.instagram.com/suen9sou/";
-const CATS = ["全部", "性格", "事業", "感情", "流年"] as const;
+const MING = SAMPLE.palaces.findIndex((p) => p.name === "命宮");
 
-type Item = { id: string; cats: string[]; tag: string; title: string; sub: string; go: string; label: string; href?: string; soon?: boolean };
-const ITEMS: Item[] = [
-  { id: "free", cats: ["全部", "性格", "事業", "感情"], tag: "免費", title: "排你個命盤", sub: "十二宮同十四主星,一分鐘排好", go: "免費排盤", label: "十二宮" },
-  { id: "sample", cats: [...CATS], tag: "報告樣本", title: "報告長咩樣", sub: "睇吓一份完整報告點樣逐宮解讀", go: "睇樣本", label: "命宮", href: SAMPLE_URL },
-  { id: "year", cats: ["全部", "流年"], tag: "即將推出", title: "2027 流年", sub: "邊幾個月順、邊幾個月要慢啲", go: "即將推出", label: "丁未", soon: true },
-  { id: "pair", cats: ["全部", "感情"], tag: "即將推出", title: "兩張盤夾唔夾", sub: "你同佢嘅命盤合盤", go: "即將推出", label: "合盤", soon: true },
-];
+const STEPS = [
+  ["邊個", "自己、屋企人定朋友"],
+  ["出生日期", "西曆就得，唔使識農曆"],
+  ["時辰", "打鐘數，自動對返時辰"],
+  ["性別", "排大運方向會跟住變"],
+] as const;
 
 const FAQ: [string, React.ReactNode][] = [
-  ["排盤使唔使錢?", "唔使。排盤同睇十二宮主星都係免費,想要詳細解讀先需要攞報告。"],
-  ["唔知自己幾點出世,得唔得?", <>時辰會影響成張盤,唔知時辰就排唔到準確嘅盤,可以先問吓屋企人。之後可能有「定時辰」服務 <Ph /></>],
-  ["係 AI 排盤?會唔會排錯?", "唔係。排盤由專門嘅排盤程式按規則計,AI 只負責用廣東話解釋你張盤。"],
-  ["我嘅出生資料會點處理?", <>免費排盤喺你部機度計,唔會傳送。買報告先會用到,保存幾耐、點樣刪除會寫喺私隱政策 <Ph /></>],
-  ["可以退款嗎?", <>退款安排未定 <Ph /></>],
+  ["排盤使唔使錢？", "唔使。排盤同睇十二宮主星都係免費，排完想知張盤講乜，先至揀要唔要報告。"],
+  ["唔知出生時辰點算？", "時辰要準，錯一個時辰成張盤都唔同。問吓屋企人，或者睇出世紙上面嘅出生時間。"],
+  ["係 AI 排盤？會唔會排錯？", "唔係。排盤由專門嘅排盤程式按規則計，AI 只負責用廣東話解釋你張盤。"],
+  ["我啲資料去咗邊？", <>免費排盤喺你部機度計，出生資料唔會傳送出去。買報告先會用到，保存幾耐、點樣刪除會寫喺私隱政策 <Ph /></>],
+  ["可以退款嗎？", <>退款安排未定 <Ph /></>],
 ];
 
 export default function Home() {
-  const [cat, setCat] = useState<string>("全部");
-  const [dot, setDot] = useState(0);
-  const [edge, setEdge] = useState({ prev: false, next: true });
-  const [flowOpen, setFlowOpen] = useState(false);
-  const shelf = useRef<HTMLDivElement>(null);
-  const list = ITEMS.filter((x) => x.cats.includes(cat));
-
-  const pickCat = (c: string) => {
-    setCat(c);
-    setDot(0);
-    shelf.current?.scrollTo({ left: 0 });
-
-  };
-  const step = () => {
-    const el = shelf.current;
-    const first = el?.firstElementChild as HTMLElement | null;
-    return first ? first.offsetWidth + parseFloat(getComputedStyle(el!).columnGap || "12") : 1;
-  };
-  const onScroll = () => {
-    const el = shelf.current;
-    if (!el) return;
-    setDot(Math.round(el.scrollLeft / step()));
-    setEdge({ prev: el.scrollLeft > 4, next: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
-  };
-  useEffect(() => {
-    onScroll();
-    window.addEventListener("resize", onScroll);
-    return () => window.removeEventListener("resize", onScroll);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cat]);
-  const slide = (dir: 1 | -1) => shelf.current?.scrollBy({ left: dir * step(), behavior: "smooth" });
+  const [focus, setFocus] = useState<0 | 1 | 2>(0);
+  const [clock, setClock] = useState(950); // 15:50,示範盤嘅出世時間
+  const [pal, setPal] = useState(MING);
+  const [flow, setFlow] = useState<number | null>(null);
+  const open = (withClock = false) => setFlow(withClock ? clock : -1);
+  const sel = SAMPLE.palaces[pal];
 
   return (
-    <div className="app" id="top">
-      <div className="notice">
-        預覽版:<Ph /> 即係未定,排盤喺你部機度計,唔會傳送資料
-      </div>
+    <>
       <header className="top">
-        <div className="bar">
-          <a className="logo" href="#top">
-            算九數<small>廣東話紫微斗數</small>
+        <div className="wrap bar">
+          <a className="brand" href="#top" aria-label="算九數 首頁">
+            <span className="seal" aria-hidden="true"><span>九</span><span>算</span><span>數</span></span>
+            <span><b>算九數</b><small>廣東話紫微斗數</small></span>
           </a>
-          <a className="ig" href={IG_URL}>IG</a>
-          <nav className="hlinks" aria-label="主選單">
-            <a href="#sample">報告樣本</a>
-            <a href="#how">點樣用</a>
-            <a href="#faq">常見問題</a>
-            <a href={IG_URL}>IG @suen9sou</a>
-            <button type="button" className="hcta" onClick={() => setFlowOpen(true)}>免費排盤</button>
+          <nav aria-label="主選單">
+            <ul>
+              <li className="links"><a href="#shichen">時辰</a></li>
+              <li className="links"><a href="#demo">示範盤</a></li>
+              <li className="links"><a href="#sample">報告樣本</a></li>
+              <li className="links"><a href="#faq">常見問題</a></li>
+              <li><button className="btn sm" type="button" onClick={() => open()}>免費排盤</button></li>
+            </ul>
           </nav>
-        </div>
-        <div className="tabs" role="toolbar" aria-label="分類">
-          {CATS.map((c) => (
-            <button key={c} type="button" aria-pressed={c === cat} onClick={() => pickCat(c)}>
-              {c}
-            </button>
-          ))}
         </div>
       </header>
 
-      <div
-        className="shelf"
-        ref={shelf}
-        onScroll={onScroll}
-        aria-label="服務"
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") slide(1);
-          if (e.key === "ArrowLeft") slide(-1);
-        }}
-      >
-        {list.map((x, i) => {
-          const cls = `poster${x.soon ? " soon" : i % 2 ? " alt" : ""}`;
-          const inner = (
-            <>
-              <span className="idx">{i + 1} / {list.length}</span>
-              <MiniChart label={x.label} on={x.soon ? ["未"] : ["酉"]} />
-              <span className="tag">{x.tag}</span>
-              <h2>{x.title}</h2>
-              <span className="sub">{x.sub}</span>
-              <span className="foot">
-                <span />
-                <span className="go">{x.go}{x.soon && <> <Ph /></>}</span>
-              </span>
-            </>
-          );
-          if (x.href) return <a key={x.id} className={cls} href={x.href}>{inner}</a>;
-          return (
-            <button key={x.id} type="button" className={cls} aria-disabled={x.soon || undefined} onClick={() => !x.soon && setFlowOpen(true)}>
-              {inner}
-            </button>
-          );
-        })}
-      </div>
-      <div className="dots">
-        <button type="button" className="arr" aria-label="上一張" disabled={!edge.prev} onClick={() => slide(-1)}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m15 5-7 7 7 7" /></svg>
-        </button>
-        {list.map((x, i) => <span key={x.id} aria-hidden="true" className={i === dot ? "on" : ""} />)}
-        <button type="button" className="arr" aria-label="下一張" disabled={!edge.next} onClick={() => slide(1)}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m9 5 7 7-7 7" /></svg>
-        </button>
-      </div>
+      <main id="top">
+        <div className="wrap hero">
+          <div className="glyph-wrap"><Glyph focus={focus} /></div>
+          <div>
+            <h1>你張命盤，<br />十二格寫晒。</h1>
+            <ul className="strokes">
+              <li onMouseEnter={() => setFocus(1)} onMouseLeave={() => setFocus(0)}>
+                <span className="k"><b>一</b>第一筆</span>
+                <p><strong>排盤，免費。</strong>填出生日期、時辰、性別，兩分鐘出一張十二宮命盤。</p>
+              </li>
+              <li onMouseEnter={() => setFocus(2)} onMouseLeave={() => setFocus(0)}>
+                <span className="k"><b>二</b>第二筆</span>
+                <p><strong>解讀，用廣東話。</strong>想知張盤講乜，排完先揀要唔要報告。</p>
+              </li>
+            </ul>
+            <div className="cta">
+              <button className="btn" type="button" onClick={() => open()}>免費排盤</button>
+              <a className="btn ghost" href="#sample">睇報告樣本</a>
+            </div>
+          </div>
+        </div>
 
-      <div className="duo">
-      <section className="sec" id="sample">
-        <span className="k">報告長咩樣</span>
-        <h3>先睇樣本,再決定</h3>
-        <a className="sample" href={SAMPLE_URL}>
-          <span className="seal">樣本</span>
-          <h4>命宮:天相獨坐</h4>
-          <p>為人圓融、重承諾,識得照顧人同處理人際關係。比較被動,做決定前習慣睇人哋意見,要刻意練習自己拍板。</p>
-          <p className="more">睇完整樣本報告</p>
-        </a>
-      </section>
+        <section className="blk tint" id="shichen" aria-labelledby="sc-h">
+          <div className="wrap">
+            <ShichenRuler
+              value={clock}
+              onChange={setClock}
+              head={
+                <div>
+                  <h2 id="sc-h">排盤最易錯嘅，係時辰。</h2>
+                  <p className="lede">紫微斗數將一日分做十二個時辰，每個兩粒鐘。錯一格，成張盤都唔同。拖吓條尺，或者直接打鐘數，睇吓你出世嗰陣係邊個時辰。</p>
+                </div>
+              }
+            />
+            <div className="sc-foot">
+              <span>唔知準時辰？問屋企人，或者睇出世紙。</span>
+              <button className="btn ghost sm" type="button" onClick={() => open(true)}>用呢個時辰排盤</button>
+            </div>
+          </div>
+        </section>
 
-      <section className="sec" id="how">
-        <span className="k">點樣用</span>
-        <h3>排盤免費,兩分鐘填完</h3>
-        <ol className="how">
-          <li><b>答幾條問題</b><span>睇邊個、出生日期、時辰、性別。</span></li>
-          <li><b>免費攞你張命盤</b><span>十二宮同十四主星即刻排好,唔使俾錢。</span></li>
-          <li><b>想知點解讀,先攞報告</b><span>報告用廣東話逐宮解釋你張盤,到時先揀版本。</span></li>
-          <li><b>收報告</b><span>喺網頁睇或者收電郵。交付方式同要等幾耐 <Ph /></span></li>
-        </ol>
-      </section>
-      </div>
+        <section className="blk" id="demo" aria-labelledby="demo-h">
+          <div className="wrap chart-grid">
+            <div>
+              <h2 id="demo-h">排出嚟係咁樣。</h2>
+              <p className="lede">呢張係真盤：一九九三年六月十九日申時出世嘅男仔。十二格叫十二宮，每格講人生一個範疇。撳任何一格睇吓入面有乜星。</p>
+              <p className="cell-cap" aria-live="polite"><b>{sel.name}</b>（{sel.stem}{sel.branch}），{describePalace(sel, PALACE_MEANING[sel.name]).text}</p>
+            </div>
+            <PalaceChart
+              palaces={SAMPLE.palaces}
+              selected={pal}
+              onSelect={setPal}
+              label="示範命盤"
+              center={<><b>示範盤</b>一九九三年六月十九日<br />申時 男<br />農曆{SAMPLE.lunarDate}<br />{SAMPLE.fiveElements} 身宮在官祿</>}
+            />
+          </div>
+        </section>
 
-      <section className="sec faqsec" id="faq">
-        <h3>常見問題</h3>
-        {FAQ.map(([q, a]) => (
-          <details key={q}>
-            <summary>{q}</summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </section>
-      <p className="foot-note">
-        © 2026 算九數 suen9sou。報告只供參考同娛樂,唔可以代替醫療、法律、財務等專業意見。私隱政策同條款 <Ph />
-      </p>
+        <section className="blk tint" id="sample" aria-labelledby="sample-h">
+          <div className="wrap report">
+            <h2 className="vt" id="sample-h">命宮：天相獨坐</h2>
+            <div className="body">
+              <p className="meta">報告樣本，取自上面張示範盤。</p>
+              <p className="q">「為人圓融、重承諾，識得照顧人同處理人際關係。比較被動，做決定前習慣問多幾個人意見。」</p>
+              <p className="meta">完整報告逐宮講，用廣東話寫。排完盤先睇價錢，唔買都可以留住張盤。</p>
+              <button className="btn" type="button" onClick={() => open()}>免費排盤</button>
+            </div>
+          </div>
+        </section>
 
-      <nav className="nav" aria-label="分頁">
-        <a href="#top" className="on">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10h6v-6h6v6h6V10z" /></svg>首頁
-        </a>
-        <button type="button" className="cta" onClick={() => setFlowOpen(true)}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M3 15h18M9 3v18M15 3v18" /></svg>排命盤
-        </button>
-        <a href={SAMPLE_URL}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 3h9l4 4v14H6z" /><path d="M9 12h7M9 16h7" /></svg>樣本
-        </a>
-        <a href={IG_URL}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /></svg>IG
-        </a>
-      </nav>
+        <section className="blk" id="how" aria-labelledby="how-h">
+          <div className="wrap">
+            <h2 id="how-h">兩分鐘，填四樣嘢。</h2>
+            <ol className="steps">
+              {STEPS.map(([w, d], i) => (
+                <li key={w}><span className="n">{"一二三四"[i]}</span><span className="w">{w}</span><span className="d">{d}</span></li>
+              ))}
+              <li className="end"><span className="n">出盤</span><span className="w">十二宮</span><span className="d">即刻睇到</span></li>
+            </ol>
+          </div>
+        </section>
 
-      {flowOpen && <ChartFlow onClose={() => setFlowOpen(false)} />}
-    </div>
+        <section className="blk" id="faq" aria-labelledby="faq-h">
+          <div className="wrap">
+            <h2 id="faq-h">常見問題</h2>
+            <div className="faq">
+              {FAQ.map(([q, a], i) => (
+                <details key={q} open={i === 0}>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="foot">
+        <div className="wrap row">
+          <div>
+            <a className="ig" href={IG_URL} target="_blank" rel="noopener">IG @suen9sou</a>
+            <p>每集二十秒，用打工仔日常講一對主星。</p>
+          </div>
+          <p>排盤由程式計算，報告係 AI 寫嘅解讀，當娛樂同自我反思參考。</p>
+        </div>
+      </footer>
+
+      {flow !== null && <ChartFlow initialClock={flow >= 0 ? flow : undefined} onClose={() => setFlow(null)} />}
+    </>
   );
 }

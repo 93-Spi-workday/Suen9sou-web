@@ -1,158 +1,115 @@
 ---
 name: 算九數 suen9sou
-description: "深夜打開嘅廣東話紫微 app。夜紫底、紫微紫海報、一粒牛油黃主按鈕,楷書標題配黑體內文;命盤永遠係 4x4 十二宮格。"
+description: "宣紙同墨。首屏一個自己砌嘅「九」字，全站得墨色同淡墨，印泥紅只出現喺品牌印一處；命盤係墨線 4x4 十二宮格，時辰用一條拖得嘅 24 小時尺。"
 colors:
-  night: "#120a24"
-  night-deep: "#0b0618"
-  surface: "#1c1036"
-  surface-raised: "#24164a"
-  hairline: "#3a2a66"
-  hairline-strong: "#5a46a0"
-  violet: "#4a1fb8"
-  violet-deep: "#2b1466"
-  palace: "#5b31c9"
-  muted-poster: "#2a2142"
-  ink: "#f4f0ff"
-  ink-muted: "#b3a8d6"
-  lavender: "#cfc2ff"
-  yolk: "#ffd84d"
-  on-yolk: "#1a1033"
-  seal: "#d93a2b"
-  paper: "#ffffff"
-  paper-ink: "#1a1033"
-  paper-muted: "#4a3f6b"
-  placeholder-ink: "#3b2a00"
-  warn-surface: "#3a1d1d"
-  warn-line: "#7a3530"
-  warn-ink: "#ffd5d0"
+  paper: "#f8f5ee"
+  paper-2: "#efebe2"
+  paper-3: "#e8e3d8"
+  ink: "#1f1d1a"
+  ink-2: "#4a4640"
+  ink-3: "#6a655d"
+  wash: "#d9d3c7"
+  seal: "#a5342b"
+  on-seal: "#fbf3ea"
 typography:
-  display-poster: { fontFamily: "LXGW WenKai TC", fontSize: "clamp(34px,10vw,50px)", fontWeight: 700, lineHeight: 1.15 }
-  display-flow:   { fontFamily: "LXGW WenKai TC", fontSize: "clamp(30px,8vw,40px)", fontWeight: 700, lineHeight: 1.15 }
-  heading-section:{ fontFamily: "LXGW WenKai TC", fontSize: "24px / 32px ≥900", fontWeight: 700, lineHeight: 1.2 }
-  heading-card:   { fontFamily: "LXGW WenKai TC", fontSize: 20px, fontWeight: 700, lineHeight: 1.3 }
-  numeral:        { fontFamily: "LXGW WenKai TC", fontSize: "24–28px", fontWeight: 700 }
-  title:          { fontFamily: "Noto Sans TC", fontSize: 17px, fontWeight: 700, lineHeight: 1.5 }
-  body:           { fontFamily: "Noto Sans TC", fontSize: 16px, fontWeight: 400, lineHeight: 1.65 }
-  body-sm:        { fontFamily: "Noto Sans TC", fontSize: 15px, fontWeight: 400, lineHeight: 1.6 }
-  caption:        { fontFamily: "Noto Sans TC", fontSize: 13px, fontWeight: 400, lineHeight: 1.5 }
-  micro:          { fontFamily: "Noto Sans TC", fontSize: 12px, fontWeight: 700, lineHeight: 1.4 }
-spacing: { 1: 4px, 2: 8px, 3: 12px, 4: 16px, 5: 24px, 6: 32px, 7: 48px, 8: 64px, gutter: "16px / 40px ≥900" }
-rounded: { xs: 4px, sm: 6px, md: 12px, lg: 16px, xl: 20px, pill: 999px }
+  display:   { fontFamily: "Noto Serif TC", fontSize: "clamp(40px,4.6vw,68px) / 34px 手機", fontWeight: 900, lineHeight: 1.25 }
+  heading:   { fontFamily: "Noto Serif TC", fontSize: "clamp(30px,3.2vw,46px)", fontWeight: 900, lineHeight: 1.3 }
+  glyph-big: { fontFamily: "Noto Serif TC", fontSize: "150px / 104px 手機", fontWeight: 900, lineHeight: 1 }
+  lede:      { fontFamily: "Noto Serif TC", fontSize: "19px / 17px 手機", fontWeight: 400, lineHeight: 1.75 }
+  body:      { fontFamily: "Noto Serif TC", fontSize: "17px / 16px 手機", fontWeight: 400, lineHeight: 1.75 }
+  small:     { fontFamily: "Noto Serif TC", fontSize: "14–15px", fontWeight: 400 }
+  micro:     { fontFamily: "Noto Serif TC", fontSize: 12px, fontWeight: 400, note: "只限命盤格入面嘅輔星同干支" }
+spacing: { section: "140px / 88px 手機", gutter: "56px / 32px ≤1100 / 20px ≤760", max: 1280px, bar: "76px / 64px 手機" }
+rounded: { all: 2px, seal: 3px, dot: 50% }
 ---
 
 # 算九數 DESIGN.md
 
-呢份係算九數網站嘅設計規格,寫法參考 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 嘅 DESIGN.md 格式(頂部 token,下面寫用法同規矩)。改任何介面之前先讀呢份;代碼入面嘅 CSS 變數同呢度嘅 token 名一一對應(`--night`、`--r-md`、`--s-4` 等)。
+呢份係算九數網站嘅設計規格。格式係頂部 token，下面寫用法同規矩。改任何介面之前先讀呢份；`app/globals.css` 頂嘅 CSS 變數同呢度嘅 token 一一對應。
+
+方向嚟自 2026-12-11 用 huashu-design 做嘅三方向初稿，Spi 揀咗方向二「一個『九』字」（思路參考靳埭強：將漢字當結構材料，配大留白）。另外兩個方向（命盤即星圖、廟街招牌）同方向卡喺 project files `website/huashu/`。
 
 ## Overview
 
-算九數係一個講紫微斗數嘅 IG Reels 頻道,網站係佢嘅延伸:**免費排盤,想知點解讀先攞報告**。感覺似深夜打開一個 app:夜紫色底,紫微紫海報,得一粒牛油黃按鈕叫你行動。語氣係香港打工仔傾偈,抵死但唔玄,唔嚇人。
+**宣紙同墨，好靜。** 算九數嘅 Reels 好抵死，網站就反過嚟好安靜：大留白、墨色、一個大字。咁樣先襯得起「認真睇吓自己」嗰種心情，亦唔似廟宇或者塔羅網站。
 
-**重點:**
-- 命盤係品牌嘅主角:永遠用 4x4 十二宮格,地支位置固定(巳午未申喺頂,寅丑子亥喺底)。海報、流程動畫、結果頁都係同一個格。
-- 每個畫面得一個 `{colors.yolk}` 主按鈕。黃色亦用嚟表示「揀咗」,唔用嚟做裝飾。
-- 楷書(霞鶩文楷 TC)只用喺標題、星曜名同數字;其他全部用思源黑體(Noto Sans TC)。
-- 唔講價錢,直到用家排完盤、撳「攞完整解讀報告」。
-- 未定嘅內容一律用黃色「佔位」標籤標明。
+- 首屏主角係一個自己用 SVG 砌嘅「九」字，兩筆（先撇，後橫折彎鈎），入場按筆順寫出嚟。兩筆對應網站做嘅兩件事：排盤（免費）同解讀（報告）。
+- 簽名互動係**時辰尺**：一條由 23:00 開始嘅 24 小時尺，十二個時辰各佔一段。首頁同排盤流程用同一個組件（`components/ShichenRuler.tsx`）。
+- 命盤永遠係墨線 4x4 十二宮格（`components/PalaceChart.tsx`），地支位置固定：巳午未申喺頂，寅丑子亥喺底；主星直排。
+- 排完盤、撳「攞完整解讀報告」之前唔講價錢。
 
 ## Colors
 
-### Surface
-- **Night** (`{colors.night}`):頁面同流程底色。
-- **Night Deep** (`{colors.night-deep}`):電腦版兩邊背景、全屏流程後面。
-- **Surface** (`{colors.surface}`):步驟卡、解讀預告、箭嘴底。
-- **Surface Raised** (`{colors.surface-raised}`):選項掣、分類已揀、底部分頁列。
-- **Hairline** (`{colors.hairline}`) / **Hairline Strong** (`{colors.hairline-strong}`):1–1.5px 邊線、進度條底。
+顏色只有兩樣嘢：紙同墨。全部低彩度，似印喺紙上面。
 
-### Brand
-- **Violet** (`{colors.violet}`):主海報、步驟數字圓、樣本連結字。
-- **Violet Deep** (`{colors.violet-deep}`):第二款海報、命盤中宮。
-- **Palace** (`{colors.palace}`):命盤宮位格;流程動畫亮起嘅格。
-- **Muted Poster** (`{colors.muted-poster}`):「即將推出」海報。
-- **Yolk** (`{colors.yolk}`) on **On Yolk** (`{colors.on-yolk}`):主按鈕、已揀選項、已揀宮位、進度條、佔位標籤。
-- **Seal** (`{colors.seal}`):淨係用喺「樣本」「示範」印章。
+| token | 用途 | 嚟源 |
+|---|---|---|
+| `paper` #f8f5ee | 主底色 | 宣紙白，oklch(.97 .01 85) |
+| `paper-2` #efebe2 | 隔段（時辰、報告樣本）| 深一級嘅紙 |
+| `paper-3` #e8e3d8 | hover、揀咗嘅底 | 淡墨水洗 |
+| `ink` #1f1d1a | 標題、主按鈕、揀咗嘅宮格 | 墨，唔用純黑 |
+| `ink-2` #4a4640 | 內文、細線 | 濃淡墨 |
+| `ink-3` #6a655d | 最淡嘅字（對 `paper` 對比 >5:1）| 淡墨 |
+| `wash` #d9d3c7 | 分隔線、停用按鈕底 | 水洗線，唔用嚟寫字 |
+| `seal` #a5342b | **只用喺頂欄品牌印** | IG Reels 封面嘅印章紅 |
 
-### Text
-- **Ink** (`{colors.ink}`):夜紫底上嘅主要文字。
-- **Ink Muted** (`{colors.ink-muted}`):說明、副標、FAQ 答案。
-- **Lavender** (`{colors.lavender}`):海報副標、命盤中宮說明。
-- **Paper / Paper Ink / Paper Muted**:白色樣本卡同佢入面嘅字。
-
-### Semantic
-- **Warn**(`warn-surface` / `warn-line` / `warn-ink`):例如「唔知時辰」嘅提醒。唔用紅色做按鈕。
+規矩：
+- 印泥紅全站只出現一次。唔好用佢做按鈕、強調、錯誤或者四化。
+- 唔好加第三隻有彩色。四化（祿權科忌）用細框字，唔用顏色分。
+- 淡過 `ink-3` 嘅色唔可以用嚟寫字。
 
 ## Typography
 
-| Token | 大細 | 用喺 |
-|---|---|---|
-| `display-poster` | clamp(34–50px),電腦 30–42px | 海報標題「排你個命盤」 |
-| `display-flow` | clamp(30–40px) | 流程每題問題、「你嘅命宮坐天相」 |
-| `heading-section` | 24px,電腦 32px | 「先睇樣本,再決定」「常見問題」 |
-| `heading-card` | 20px | 樣本卡標題、方案名 |
-| `numeral` | 24–28px | HK$18、步驟數字 |
-| `title` | 17px 700 | 選項、FAQ 問題、步驟標題 |
-| `body` | 16px | 內文 |
-| `body-sm` | 15px | 說明、卡片內文 |
-| `caption` | 13px | 小標、提示、頁腳 |
-| `micro` | 12px 700 | 只限命盤格入面嘅宮名同四化標記 |
+全站一套字：**Noto Serif TC**（思源宋體繁中），由 Google Fonts 載入 400、600、900。
 
-規矩:最細 13px(命盤格例外可以 12px);唔用全大楷、唔加字距;一個標題唔好有一個字變色。
+- 標題用 900，好重，同「九」字嘅墨色重量對返。
+- 內文 400，行距 1.75。正文最細 16px（手機）／17px（電腦）。
+- 12px 只限命盤格入面嘅輔星同干支。
+- 中文標點用全形（，。？：（））。唔好用半形逗號。
+- 唔好用全大寫小標籤、唔好喺標題上面加細字標籤。
 
 ## Layout
 
-- **間距**:4、8、12、16、24、32、48、64。邊距手機 16px,電腦(≥900px)40px。
-- **手機(<900px)**:一條直欄,最闊 520px 置中;頂部標誌加分類,底部浮動分頁列;海報一張闊 86%,露少少下一張。
-- **電腦(≥900px)**:內容最闊 1200px;頂部橫向選單加「免費排盤」掣,收埋底部分頁列;海報三張並排;樣本同「點樣用」左右並排;FAQ 最闊 900px。
-- **排盤流程**:全屏。手機係上面命盤動畫、下面問題;電腦係左邊問題、右邊大命盤。出盤後命盤放大到最闊 880px。
-- **目標大細**:所有可以撳嘅嘢最少 44px 高。
+- 內容最闊 1280px，左右留白 56px（≤1100 32px，≤760 20px）。
+- 每段上下 140px（手機 88px）。一屏講一件事：九字、時辰、示範盤、報告樣本、流程、常見問題。
+- 首屏：左邊九字，右邊標題、兩筆說明、兩粒按鈕。手機九字喺上面，縮到 84% 闊。
+- 示範盤同排盤結果：電腦左字右盤；手機盤先出，說明喺下面。
+- 排盤流程係成版宣紙，一頁一條問題，內容最闊 640px（出盤嗰頁 1280px）。
 
-## Elevation & Depth
+## Elevation
 
-全部平面,冇陰影。層次靠顏色深淺(night → surface → surface-raised → violet)。頂部同底部列用半透明加 8px 背景模糊。
+冇陰影、冇漸變。層次靠紙色深淺（`paper` → `paper-2` → `paper-3`）同墨線粗幼（0.75px 格線、1px 分隔、1.5px 外框）。頂欄用半透明紙色加少少 blur。
 
 ## Shapes
 
-| Token | 值 | 用喺 |
-|---|---|---|
-| `{rounded.xs}` | 4px | 佔位標籤、四化標記、迷你命盤格 |
-| `{rounded.sm}` | 6px | 命盤宮位格 |
-| `{rounded.md}` | 12px | 按鈕、輸入框、提醒框 |
-| `{rounded.lg}` | 16px | 卡片、選項卡、方案卡、解讀預告 |
-| `{rounded.xl}` | 20px | 海報、底部分頁列 |
-| `{rounded.pill}` | 999px | 分類、箭嘴、西曆農曆切換、進度條 |
+- 圓角全站 2px，即係幾乎方。品牌印 3px。
+- 圓形只用喺時辰尺嘅把手同流程嘅節點。
+- 九字筆畫有頓筆同出鋒，但係幾何化，唔扮真毛筆。
 
 ## Components
 
-**`button-primary`**:「免費排盤」「下一步」「攞完整解讀報告」。`{colors.yolk}` 底、`{colors.on-yolk}` 字、`title`、`{rounded.md}`,最少 48px(流程入面 56px 全闊)。一個畫面得一個。停用時變 `{colors.surface-raised}` 底 `{colors.ink-muted}` 字。
-
-**`button-option`**:流程選項(我自己、時辰、男女)。`{colors.surface-raised}` 底、1.5px `{colors.hairline}` 邊、`{rounded.md}`,最少 56px。揀咗變 yolk。
-
-**`chip-tab`**:頂部分類。透明底、`{colors.ink-muted}` 字;揀咗變 `{colors.surface-raised}` 底加 1.5px `{colors.hairline-strong}` 內框,`{rounded.pill}`。
-
-**`poster`**:海報。`{colors.violet}` / `{colors.violet-deep}` 交替,「即將推出」用 `{colors.muted-poster}`;`{rounded.xl}`,內距 20px;頂部迷你命盤,下面小標、`display-poster` 標題、副標、右下角主按鈕。
-
-**`carousel-arrows`**:海報下面一行「‹ ●○○○ ›」。箭嘴 44px 圓形,到頭尾變半透明停用;鍵盤左右掣都得。
-
-**`palace-chart`**:4x4 命盤。宮位格 `{colors.palace}`、`{rounded.sm}`,左上星曜(楷書),左下宮名(`micro`);四化用白底小標記;已揀宮位變 yolk。中宮 2x2 用 `{colors.violet-deep}`,顯示揀咗嗰宮嘅詳情。
-
-**`plan-card`**:報告方案。`{colors.surface-raised}` 底、`{rounded.lg}`;左邊名同描述,右邊 `numeral` 價錢;揀咗加 yolk 邊。
-
-**`placeholder-tag`**:「佔位」。yolk 底、`{colors.placeholder-ink}` 字、`micro`、`{rounded.xs}`。
-
-**`sample-card`**:白色樣本卡,右上角斜放 `{colors.seal}`「樣本」印。
+- **btn（主要）**：墨底紙字，52px 高（細版 44px），字距 .12em。每屏最多一粒。
+- **btn.ghost（次要）**：透明底墨框。
+- **btn[disabled]**：`wash` 底 `ink-3` 字。
+- **seal**：44px 方印，紅底，「九」大字佔右邊，「算」「數」細字疊喺左邊。
+- **Glyph**：首屏九字。hover 右邊其中一筆說明，另一筆會變淡（`wash`）。尊重 reduced-motion。
+- **ShichenRuler**：大時辰字＋鐘數＋範圍；尺可以拖、撳、用方向鍵（±10 分鐘，Shift ±1 粒鐘，PageUp/Down ±2 粒鐘）；下面有鐘數輸入。子時會講早子／晚子。`compact` 版用喺排盤流程。
+- **PalaceChart**：4x4 墨線格，每格主星直排喺右上、輔星喺左上、干支左下、宮名右下；揀咗嘅格墨底紙字。中間 2x2 放基本資料。手機收起輔星同干支。
+- **opt**：排盤流程嘅選項，64px 高，揀咗變墨框加 `paper-3` 底。
+- **plan**：報告方案，價錢用 900 字重。
+- **steps**：流程真係一個序列，所以先用一二三四；電腦橫向一條墨線，手機直向。
+- **faq**：`details`，第一條預設打開。
+- **ph（佔位）**：虛線框細字「佔位」，標明未定嘅內容。
 
 ## Do's and Don'ts
 
-### Do
-- 用同一個 4x4 命盤格去做海報、動畫同結果。
-- 一個畫面得一個 yolk 主按鈕;第二個行動用透明底加邊。
-- 排完盤先講價錢。
-- 未定嘅嘢加「佔位」標籤。
-- 星曜位置只可以嚟自排盤程式(iztro),唔好手寫示範星曜當真。
+**Do**
+- 用真排盤數據（示範盤：1993-06-19 申時 男，`lib/sample.ts`，有測試對返 iztro）。
+- 每個宮格都可以撳，撳完旁邊講呢格講乜同有乜星。
+- 加新段落前問：呢段內容最適合嘅形式係乜？唔好默認裝落卡片。
 
-### Don't
-- 唔好加陰影、漸變或者發光效果。
-- 唔好用紅色做按鈕;seal 紅只係印章。
-- 唔好喺內文用楷書;唔好喺標題用黑體。
-- 唔好喺首頁或者海報出現價錢。
-- 唔好用 emoji 做圖示。
+**Don't**
+- 唔好再加顏色，唔好用紫色或者黃色（之前 v2、v3 用過，已經放棄）。
+- 唔好用陰影、漸變、emoji、圓角卡片加左邊色條。
+- 唔好作用戶評價、用戶數字或者媒體報導。
+- 首頁唔好出價錢。
