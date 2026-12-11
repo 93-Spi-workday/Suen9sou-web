@@ -114,3 +114,40 @@ input[type=date]{width:100%;font-size:20px;padding:14px;border-radius:14px;borde
 .plan span{display:block;font-size:13.5px;color:var(--mute)}
 @media(min-width:900px){body{background:#0b0618}.app{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+/* 左右箭嘴 */
+.dots{align-items:center;gap:6px}
+.arr{width:44px;height:44px;border-radius:50%;border:1.5px solid #5a46a0;background:var(--night2);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0 10px;padding:0}
+.arr:disabled{opacity:.3;cursor:default}
+.arr svg{width:20px;height:20px}
+.hlinks{display:none}
+/* 電腦版面 */
+@media(min-width:900px){
+ .app{max-width:1200px;padding-bottom:40px;box-shadow:none}
+ .top{padding:14px 40px 0}
+ .bar{height:56px}
+ .bar .ig{display:none}
+ .hlinks{display:flex;align-items:center;gap:26px;margin-left:auto;font-size:15px}
+ .hlinks a{text-decoration:none;color:var(--mute)}
+ .hlinks a:hover{color:#fff}
+ .hlinks .hcta{background:var(--yolk);color:#1a1033;font-weight:700;border:0;border-radius:12px;padding:10px 20px;min-height:44px;cursor:pointer;font-size:15px}
+ .shelf{padding:10px 40px 4px;gap:20px}
+ .poster{flex:0 0 calc((100% - 40px)/3);aspect-ratio:3/3.5}
+ .poster h2{font-size:clamp(30px,3vw,42px)}
+ .sec{padding:56px 40px 8px}
+ .sec h3{font-size:32px;margin-bottom:18px}
+ .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ .faqsec{max-width:900px}
+ .nav{display:none}
+ .foot-note{padding:40px}
+ .fbox{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:64px;padding:20px 40px 40px;align-content:start}
+ .fhead,.fnote{grid-column:1/-1}
+ .fart{grid-column:2;grid-row:3;align-self:center}
+ .fart .mini{width:min(420px,38vw,62vh)}
+ .fart .mini b{font-size:30px}
+ .q{grid-column:1;grid-row:3;align-self:center}
+ .q.wide{grid-column:1/-1;max-width:880px;width:100%;justify-self:center}
+ .pchart{grid-auto-rows:minmax(100px,auto);gap:6px}
+ .pchart button{font-size:14px;padding:8px 10px}
+ .pchart b{font-size:19px}
+ .pchart .c{font-size:15px}
+}

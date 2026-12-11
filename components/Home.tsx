@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MiniChart from "./MiniChart";
 import Ph from "./Placeholder";
 
@@ -31,6 +31,7 @@ const FAQ: [string, React.ReactNode][] = [
 export default function Home() {
   const [cat, setCat] = useState<string>("全部");
   const [dot, setDot] = useState(0);
+  const [edge, setEdge] = useState({ prev: false, next: true });
   const [flowOpen, setFlowOpen] = useState(false);
   const shelf = useRef<HTMLDivElement>(null);
   const list = ITEMS.filter((x) => x.cats.includes(cat));
@@ -39,12 +40,26 @@ export default function Home() {
     setCat(c);
     setDot(0);
     shelf.current?.scrollTo({ left: 0 });
+
+  };
+  const step = () => {
+    const el = shelf.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    return first ? first.offsetWidth + parseFloat(getComputedStyle(el!).columnGap || "12") : 1;
   };
   const onScroll = () => {
     const el = shelf.current;
-    const w = (el?.firstElementChild as HTMLElement | null)?.offsetWidth;
-    if (el && w) setDot(Math.round(el.scrollLeft / (w + 12)));
+    if (!el) return;
+    setDot(Math.round(el.scrollLeft / step()));
+    setEdge({ prev: el.scrollLeft > 4, next: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
   };
+  useEffect(() => {
+    onScroll();
+    window.addEventListener("resize", onScroll);
+    return () => window.removeEventListener("resize", onScroll);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cat]);
+  const slide = (dir: 1 | -1) => shelf.current?.scrollBy({ left: dir * step(), behavior: "smooth" });
 
   return (
     <div className="app" id="top">
@@ -57,6 +72,13 @@ export default function Home() {
             算九數<small>廣東話紫微斗數</small>
           </a>
           <a className="ig" href={IG_URL}>IG</a>
+          <nav className="hlinks" aria-label="主選單">
+            <a href="#sample">報告樣本</a>
+            <a href="#how">點樣用</a>
+            <a href="#faq">常見問題</a>
+            <a href={IG_URL}>IG @suen9sou</a>
+            <button type="button" className="hcta" onClick={() => setFlowOpen(true)}>免費排盤</button>
+          </nav>
         </div>
         <div className="tabs" role="toolbar" aria-label="分類">
           {CATS.map((c) => (
@@ -67,7 +89,16 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="shelf" ref={shelf} onScroll={onScroll} aria-label="服務">
+      <div
+        className="shelf"
+        ref={shelf}
+        onScroll={onScroll}
+        aria-label="服務"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") slide(1);
+          if (e.key === "ArrowLeft") slide(-1);
+        }}
+      >
         {list.map((x, i) => {
           const cls = `poster${x.soon ? " soon" : i % 2 ? " alt" : ""}`;
           const inner = (
@@ -91,11 +122,18 @@ export default function Home() {
           );
         })}
       </div>
-      <div className="dots" aria-hidden="true">
-        {list.map((x, i) => <span key={x.id} className={i === dot ? "on" : ""} />)}
+      <div className="dots">
+        <button type="button" className="arr" aria-label="上一張" disabled={!edge.prev} onClick={() => slide(-1)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m15 5-7 7 7 7" /></svg>
+        </button>
+        {list.map((x, i) => <span key={x.id} aria-hidden="true" className={i === dot ? "on" : ""} />)}
+        <button type="button" className="arr" aria-label="下一張" disabled={!edge.next} onClick={() => slide(1)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m9 5 7 7-7 7" /></svg>
+        </button>
       </div>
 
-      <section className="sec">
+      <div className="duo">
+      <section className="sec" id="sample">
         <span className="k">報告長咩樣</span>
         <h3>先睇樣本,再決定</h3>
         <a className="sample" href={SAMPLE_URL}>
@@ -106,7 +144,7 @@ export default function Home() {
         </a>
       </section>
 
-      <section className="sec">
+      <section className="sec" id="how">
         <span className="k">點樣用</span>
         <h3>排盤免費,兩分鐘填完</h3>
         <ol className="how">
@@ -116,8 +154,9 @@ export default function Home() {
           <li><b>收報告</b><span>喺網頁睇或者收電郵。交付方式同要等幾耐 <Ph /></span></li>
         </ol>
       </section>
+      </div>
 
-      <section className="sec">
+      <section className="sec faqsec" id="faq">
         <h3>常見問題</h3>
         {FAQ.map(([q, a]) => (
           <details key={q}>

@@ -82,7 +82,7 @@ export default function ChartFlow({ onClose }: { onClose: () => void }) {
           </div>
         )}
 
-        <div className="q">
+        <div className={step >= 4 ? "q wide" : "q"}>
           {step === 0 && (
             <>
               <h2>今次睇邊個嘅命盤?</h2>
