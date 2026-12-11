@@ -24,6 +24,10 @@ npm run lint
 npm run build
 ```
 
+## 部署
+
+用 Vercel(project `suen9sou-web`)。接駁咗 GitHub:merge 入 `main` 會自動出正式版,每個 PR 有自己嘅預覽網址。唔使設定環境變數。
+
 ## 未做
 
 - 農曆輸入、真太陽時校正
