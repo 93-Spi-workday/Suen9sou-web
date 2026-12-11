@@ -160,7 +160,7 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
               ))}
             </div>
             <div className="act"><button className="btn" type="button" disabled>付款（未開通）</button></div>
-            <p className="small">價錢暫定；付款同交付方式未定 <Ph /></p>
+            <p className="small">付款同交付方式未定 <Ph /></p>
           </>
         )}
       </div>
