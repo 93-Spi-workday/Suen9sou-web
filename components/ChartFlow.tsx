@@ -138,7 +138,7 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
               <p className="cell-cap" aria-live="polite"><b>{sel.name}</b>（{sel.stem}{sel.branch}），{describePalace(sel, PALACE_MEANING[sel.name]).text}</p>
               <div className="tease">
                 <b>{sel.name}點解讀？</b>
-                <p>報告會用廣東話逐粒星講，例如佢對{you}性格、工作、感情有乜影響。</p>
+                <p>報告會用廣東話逐粒星講，例如呢啲星對{you}嘅性格、工作、感情有乜影響。</p>
                 <p className="fade" aria-hidden="true">呢一宮嘅星曜組合代表喺呢方面嘅天賦同要留意嘅地方。</p>
               </div>
               <button className="btn" type="button" onClick={() => setStep(5)}>攞完整解讀報告</button>
