@@ -187,6 +187,14 @@ footer p { margin: 0; max-width: 36em; }
 .opt[aria-pressed="true"] { border-color: var(--ink); background: var(--paper-3); }
 .field { display: grid; gap: 10px; font-size: 17px; }
 .field input { min-height: 56px; font-size: 20px; background: #fff; }
+.ymd { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; }
+.ymd legend { font-size: 17px; margin-bottom: 10px; padding: 0; }
+.ymd label { display: grid; gap: 6px; font-size: 15px; color: var(--ink-2); }
+.ymd input, .ymd select, .place select { font: inherit; font-size: 20px; min-height: 56px; padding: 0 12px; border: 1.5px solid var(--ink-2); background: #fff; color: var(--ink); border-radius: var(--r); width: 100%; }
+.place { margin-top: 28px; }
+.hint { font-size: 14px; color: var(--ink-3); }
+.solar { margin: 24px 0 0; padding: 14px 18px; background: var(--paper-2); font-size: 16px; color: var(--ink-2); }
+.solar b { color: var(--ink); }
 .act { display: flex; justify-content: flex-end; gap: 12px; margin-top: 40px; }
 .warn { margin: 24px 0 0; padding: 16px 20px; border: 1.5px solid var(--ink); font-size: 16px; color: var(--ink); }
 .small { font-size: 14px; color: var(--ink-3); margin: 20px 0 0; }

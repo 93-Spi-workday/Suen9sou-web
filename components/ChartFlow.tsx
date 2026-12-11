@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { computeChart, type Chart, type Gender } from "@/lib/chart";
-import { PALACE_MEANING, clockToHourIndex } from "@/lib/grid";
+import { PALACE_MEANING, SHICHEN, clockToHourIndex, fmtClock, shichenOf } from "@/lib/grid";
+import { PLACES, toTrueSolar } from "@/lib/solar";
 import PalaceChart, { describePalace } from "./PalaceChart";
 import Ph from "./Placeholder";
 import ShichenRuler from "./ShichenRuler";
@@ -14,16 +15,29 @@ const PLANS = [
 ] as const;
 const NUM = ["一", "二", "三", "四"];
 
-const todayLocal = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
+const THIS_YEAR = new Date().getFullYear();
+const daysIn = (y: number, m: number) => new Date(y, m, 0).getDate();
+const OTHER = "其他地方(唔校正)";
+
+/** 年、月、日三格 → YYYY-MM-DD;唔齊或者唔存在就回傳 "" */
+function toDate(y: string, m: string, d: string) {
+  const yy = Number(y), mm = Number(m), dd = Number(d);
+  if (!/^\d{4}$/.test(y) || yy < 1900 || yy > THIS_YEAR || !mm || !dd || dd > daysIn(yy, mm)) return "";
+  const iso = `${y}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
+  return new Date(iso) > new Date() ? "" : iso;
+}
 
 export default function ChartFlow({ onClose, initialClock }: { onClose: () => void; initialClock?: number }) {
   const [step, setStep] = useState(0);
   const [who, setWho] = useState("");
-  const [date, setDate] = useState("");
+  const [yy, setYy] = useState("");
+  const [mo, setMo] = useState("");
+  const [dd, setDd] = useState("");
+  const [placeName, setPlaceName] = useState(PLACES[0].name);
+  const date = toDate(yy, mo, dd);
+  const place = PLACES.find((p) => p.name === placeName);
   const [clock, setClock] = useState(initialClock ?? 720);
+  const solar = date && place ? toTrueSolar(date, clock, place) : null;
   const [unknown, setUnknown] = useState(false);
   const [gender, setGender] = useState<Gender | null>(null);
   const [pal, setPal] = useState<number | null>(null);
@@ -47,11 +61,11 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
   const result = useMemo((): { chart?: Chart; error?: string } => {
     if (step < 4 || !date || !gender) return {};
     try {
-      return { chart: computeChart({ date, hourIndex: clockToHourIndex(clock), gender }) };
+      return { chart: computeChart({ date: solar?.date ?? date, hourIndex: clockToHourIndex(solar?.minutes ?? clock), gender }) };
     } catch (e) {
       return { error: e instanceof Error ? e.message : "排唔到盤" };
     }
-  }, [step, date, clock, gender]);
+  }, [step, date, clock, gender, solar?.date, solar?.minutes]);
 
   const chart = result.chart;
   const mingIdx = chart ? chart.palaces.findIndex((p) => p.name === "命宮") : 0;
@@ -84,8 +98,29 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
           <>
             <h2 id="flow-h">{you}幾時出世？</h2>
             <p className="sub">用身份證或者出世紙上面嘅西曆日期。農曆輸入未做 <Ph /></p>
-            <label className="field">西曆日期
-              <input type="date" value={date} min="1900-01-01" max={todayLocal()} onChange={(e) => setDate(e.target.value)} />
+            <fieldset className="ymd">
+              <legend>西曆出生日期</legend>
+              <label>年<input inputMode="numeric" pattern="[0-9]*" maxLength={4} placeholder="1995" value={yy} onChange={(e) => setYy(e.target.value.replace(/\D/g, ""))} /></label>
+              <label>月
+                <select value={mo} onChange={(e) => setMo(e.target.value)}>
+                  <option value="">－</option>
+                  {Array.from({ length: 12 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+                </select>
+              </label>
+              <label>日
+                <select value={dd} onChange={(e) => setDd(e.target.value)}>
+                  <option value="">－</option>
+                  {Array.from({ length: 31 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+                </select>
+              </label>
+            </fieldset>
+            {yy.length === 4 && mo && dd && !date && <p className="warn">冇呢一日，或者係未來嘅日子，請再檢查。</p>}
+            <label className="field place">出生地點
+              <select value={placeName} onChange={(e) => setPlaceName(e.target.value)}>
+                {PLACES.map((p) => <option key={p.name}>{p.name}</option>)}
+                <option>{OTHER}</option>
+              </select>
+              <span className="hint">用嚟計真太陽時：紫微斗數睇嘅係出生地個太陽，唔係鐘錶時間。</span>
             </label>
             <div className="act"><button className="btn" type="button" disabled={!date} onClick={() => setStep(2)}>下一步</button></div>
           </>
@@ -96,6 +131,13 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
             <h2 id="flow-h">{you}幾點出世？</h2>
             <p className="sub">拖條尺或者打鐘數，自動對返時辰。</p>
             <ShichenRuler value={clock} onChange={(m) => { setClock(m); setUnknown(false); }} compact />
+            {solar && (
+              <p className="solar">
+                喺{placeName}出世，真太陽時係 <b>{fmtClock(solar.minutes)}</b>（{solar.offset >= 0 ? "快" : "慢"} {Math.abs(solar.offset)} 分鐘），
+                排盤用<b>{shichenOf(solar.minutes).name}時</b>{SHICHEN[shichenOf(clock).i] !== shichenOf(solar.minutes).name && "，同鐘錶時間唔同個時辰"}
+                {solar.date !== date && `，日期要計返 ${solar.date}`}。
+              </p>
+            )}
             {unknown && <p className="warn">時辰會影響成張盤，唔知時辰排唔到準確嘅命盤。問吓屋企人，或者揀最接近嘅鐘數。</p>}
             <div className="act">
               <button className="btn ghost" type="button" onClick={() => setUnknown(true)}>唔知幾點</button>
@@ -144,7 +186,7 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
                 <p className="fade" aria-hidden="true">此宮的星曜組合，反映在這方面的天賦與需要留意之處。</p>
               </div>
               <button className="btn" type="button" onClick={() => setStep(5)}>攞完整解讀報告</button>
-              <p className="small">排盤由 iztro 程式計算，未做真太陽時校正 <Ph /></p>
+              <p className="small">排盤由 iztro 程式計算{solar ? `，已按${placeName}做真太陽時校正` : "，未做真太陽時校正"}。夏令時間未處理 <Ph /></p>
             </div>
           </div>
         )}

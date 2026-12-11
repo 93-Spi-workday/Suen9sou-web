@@ -69,3 +69,21 @@ describe("首頁示範盤", () => {
     expect(pick(SAMPLE)).toEqual(pick(c));
   });
 });
+
+import { PLACES, toTrueSolar } from "./solar";
+
+describe("真太陽時", () => {
+  const hk = PLACES.find((p) => p.name === "香港")!;
+  it("示範盤 15:50 香港 → 約 15:26,仍然係申時", () => {
+    const r = toTrueSolar("1993-06-19", 950, hk);
+    expect(r.offset).toBeGreaterThanOrEqual(-26);
+    expect(r.offset).toBeLessThanOrEqual(-23);
+    expect(r.date).toBe("1993-06-19");
+    expect(clockToHourIndex(r.minutes)).toBe(8);
+  });
+  it("香港凌晨 00:10 會退返去前一日", () => {
+    const r = toTrueSolar("2000-01-01", 10, hk);
+    expect(r.date).toBe("1999-12-31");
+    expect(r.minutes).toBeGreaterThan(1380);
+  });
+});
