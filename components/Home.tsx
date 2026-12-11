@@ -25,7 +25,7 @@ const STEPS = [
 const FAQ: [string, React.ReactNode][] = [
   ["排盤使唔使錢？", "唔使。排盤同睇十二宮主星都係免費，排完想知張盤講乜，先至揀要唔要報告。"],
   ["唔知出生時辰點算？", "時辰要準，錯一個時辰成張盤都唔同。問吓屋企人，或者睇出世紙上面嘅出生時間。"],
-  ["係 AI 排盤？會唔會排錯？", "唔係。排盤由專門嘅排盤程式按規則計，AI 只負責用廣東話解釋你張盤。"],
+  ["係 AI 排盤？會唔會排錯？", "唔係。排盤由專門嘅排盤程式按規則計，AI 只負責將排好嘅盤寫成解讀。"],
   ["我啲資料去咗邊？", <>免費排盤喺你部機度計，出生資料唔會傳送出去。買報告先會用到，保存幾耐、點樣刪除會寫喺私隱政策 <Ph /></>],
   ["可以退款嗎？", <>退款安排未定 <Ph /></>],
 ];
@@ -70,7 +70,7 @@ export default function Home() {
               </li>
               <li onMouseEnter={() => setFocus(2)} onMouseLeave={() => setFocus(0)}>
                 <span className="k"><b>二</b>第二筆</span>
-                <p><strong>解讀，用廣東話。</strong>想知張盤講乜，排完先揀要唔要報告。</p>
+                <p><strong>解讀，逐宮細說。</strong>想知張盤講乜，排完先揀要唔要報告。</p>
               </li>
             </ul>
             <div className="cta">
@@ -121,8 +121,8 @@ export default function Home() {
             <h2 className="vt" id="sample-h">命宮：天相獨坐</h2>
             <div className="body">
               <p className="meta">報告樣本，取自上面張示範盤。</p>
-              <p className="q">「為人圓融、重承諾，識得照顧人同處理人際關係。比較被動，做決定前習慣問多幾個人意見。」</p>
-              <p className="meta">完整報告逐宮講，用廣東話寫。排完盤先睇價錢，唔買都可以留住張盤。</p>
+              <p className="q">「為人圓融，重視承諾，善於照顧他人及處理人際關係。性格較為被動，作決定前習慣徵詢多方意見。」</p>
+              <p className="meta">完整報告逐宮解讀，用書面語寫。排完盤先睇價錢，唔買都可以留住張盤。</p>
               <button className="btn" type="button" onClick={() => open()}>免費排盤</button>
             </div>
           </div>

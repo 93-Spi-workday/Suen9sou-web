@@ -34,6 +34,6 @@ export default function PalaceChart({
 }
 
 export function describePalace(p: Palace, meaning: string) {
-  const stars = p.major.length ? p.major.map((s) => s.name + (s.mutagen ? `（化${s.mutagen}）` : "")).join("、") : "冇主星，係空宮，要借對面嗰宮嚟睇";
-  return { stars, text: `講${meaning}。主星：${stars}。${p.isBody ? "身宮都喺呢格。" : ""}` };
+  const stars = p.major.length ? p.major.map((s) => s.name + (s.mutagen ? `（化${s.mutagen}）` : "")).join("、") : "無主星，屬空宮，須借對宮星曜參看";
+  return { stars, text: `主管${meaning}。主星：${stars}。${p.isBody ? "身宮亦在此宮。" : ""}` };
 }

@@ -30,6 +30,8 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
   const [plan, setPlan] = useState<"basic" | "full">("full");
   const closeRef = useRef<HTMLButtonElement>(null);
   const you = who === "我自己" ? "你" : "佢";
+  /** 解盤文字用書面語 */
+  const youW = who === "我自己" ? "你" : "對方";
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -124,7 +126,7 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
         {step === 4 && chart && sel && ming && (
           <div className="result">
             <div className="r-head">
-              <h2 id="flow-h">{you}嘅命宮坐{ming.major.length ? ming.major.map((s) => s.name).join("") : "空宮"}。</h2>
+              <h2 id="flow-h">{ming.major.length ? `${youW}的命宮主星為${ming.major.map((s) => s.name).join("、")}。` : `${youW}的命宮為空宮。`}</h2>
               <p className="sub">農曆{chart.lunarDate}，{chart.fiveElements}，命主{chart.soul}，身主{chart.body}。撳任何一格睇有乜星。</p>
             </div>
             <PalaceChart
@@ -138,8 +140,8 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
               <p className="cell-cap" aria-live="polite"><b>{sel.name}</b>（{sel.stem}{sel.branch}），{describePalace(sel, PALACE_MEANING[sel.name]).text}</p>
               <div className="tease">
                 <b>{sel.name}點解讀？</b>
-                <p>報告會用廣東話逐粒星講，例如呢啲星對{you}嘅性格、工作、感情有乜影響。</p>
-                <p className="fade" aria-hidden="true">呢一宮嘅星曜組合代表喺呢方面嘅天賦同要留意嘅地方。</p>
+                <p>報告逐顆星曜解讀，說明這些星曜對{youW}的性格、事業及感情有何影響。</p>
+                <p className="fade" aria-hidden="true">此宮的星曜組合，反映在這方面的天賦與需要留意之處。</p>
               </div>
               <button className="btn" type="button" onClick={() => setStep(5)}>攞完整解讀報告</button>
               <p className="small">排盤由 iztro 程式計算，未做真太陽時校正 <Ph /></p>
