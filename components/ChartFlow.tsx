@@ -71,12 +71,12 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
   const mingIdx = chart ? chart.palaces.findIndex((p) => p.name === "命宮") : 0;
   const sel = chart?.palaces[pal ?? mingIdx];
   const ming = chart?.palaces[mingIdx];
-  const where = step < 4 ? `第${NUM[step]}步，共四步` : step === 4 ? "排好咗" : "解讀報告";
+  const where = step < 4 ? `第${NUM[step === 3 ? 2 : step]}步，共三步` : step === 4 ? "排好咗" : "解讀報告";
 
   return (
     <div className="flow" role="dialog" aria-modal="true" aria-labelledby="flow-h">
       <div className="fhead wrap">
-        <button type="button" className="txtbtn" style={{ visibility: step ? "visible" : "hidden" }} onClick={() => setStep((s) => Math.max(0, s - 1))}>返回</button>
+        <button type="button" className="txtbtn" style={{ visibility: step ? "visible" : "hidden" }} onClick={() => setStep((s) => (s === 3 ? 1 : Math.max(0, s - 1)))}>返回</button>
         <span className="where">{where}</span>
         <button type="button" className="txtbtn" ref={closeRef} onClick={onClose}>閂埋</button>
       </div>
@@ -122,13 +122,7 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
               </select>
               <span className="hint">用嚟計真太陽時：紫微斗數睇嘅係出生地個太陽，唔係鐘錶時間。</span>
             </label>
-            <div className="act"><button className="btn" type="button" disabled={!date} onClick={() => setStep(2)}>下一步</button></div>
-          </>
-        )}
-
-        {step === 2 && (
-          <>
-            <h2 id="flow-h">{you}幾點出世？</h2>
+            <h3 className="sub-h" id="time-h">{you}幾點出世？</h3>
             <p className="sub">拖條尺或者打鐘數，自動對返時辰。</p>
             <ShichenRuler value={clock} onChange={(m) => { setClock(m); setUnknown(false); }} compact />
             {solar && (
@@ -141,7 +135,7 @@ export default function ChartFlow({ onClose, initialClock }: { onClose: () => vo
             {unknown && <p className="warn">時辰會影響成張盤，唔知時辰排唔到準確嘅命盤。問吓屋企人，或者揀最接近嘅鐘數。</p>}
             <div className="act">
               <button className="btn ghost" type="button" onClick={() => setUnknown(true)}>唔知幾點</button>
-              <button className="btn" type="button" onClick={() => setStep(3)}>下一步</button>
+              <button className="btn" type="button" disabled={!date} onClick={() => setStep(3)}>下一步</button>
             </div>
           </>
         )}

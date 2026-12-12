@@ -192,6 +192,7 @@ footer p { margin: 0; max-width: 36em; }
 .ymd label { display: grid; gap: 6px; font-size: 15px; color: var(--ink-2); }
 .ymd input, .ymd select, .place select { font: inherit; font-size: 20px; min-height: 56px; padding: 0 12px; border: 1.5px solid var(--ink-2); background: #fff; color: var(--ink); border-radius: var(--r); width: 100%; }
 .place { margin-top: 28px; }
+.sub-h { font-size: clamp(24px, 5vw, 30px); font-weight: 900; margin: 48px 0 6px; padding-top: 32px; border-top: 1px solid var(--paper-3); }
 .hint { font-size: 14px; color: var(--ink-3); }
 .solar { margin: 24px 0 0; padding: 14px 18px; background: var(--paper-2); font-size: 16px; color: var(--ink-2); }
 .solar b { color: var(--ink); }
