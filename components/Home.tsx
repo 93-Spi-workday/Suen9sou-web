@@ -17,10 +17,8 @@ const IG_URL = "https://www.instagram.com/suen9sou/";
 const MING = SAMPLE.palaces.findIndex((p) => p.name === "命宮");
 
 const STEPS = [
-  ["邊個", "自己、屋企人定朋友"],
-  ["出生日期", "西曆就得，唔使識農曆"],
-  ["時辰", "打鐘數，自動對返時辰"],
-  ["性別", "排大運方向會跟住變"],
+  ["出生資料", "生日、地點、性別，西曆農曆都得"],
+  ["時辰", "拖時辰尺，自動計真太陽時"],
 ] as const;
 
 const FAQ: [string, React.ReactNode][] = [
@@ -67,7 +65,7 @@ export default function Home() {
             <ul className="strokes">
               <li onMouseEnter={() => setFocus(1)} onMouseLeave={() => setFocus(0)}>
                 <span className="k"><b>一</b>第一筆</span>
-                <p><strong>排盤，免費。</strong>填出生日期、時辰、性別，兩分鐘出一張十二宮命盤。</p>
+                <p><strong>排盤，免費。</strong>填出生資料同時辰，兩分鐘出一張十二宮命盤。</p>
               </li>
               <li onMouseEnter={() => setFocus(2)} onMouseLeave={() => setFocus(0)}>
                 <span className="k"><b>二</b>第二筆</span>
@@ -131,12 +129,12 @@ export default function Home() {
 
         <section className="blk" id="how" aria-labelledby="how-h">
           <div className="wrap">
-            <h2 id="how-h">兩分鐘，填四樣嘢。</h2>
+            <h2 id="how-h">兩步，排好張盤。</h2>
             <ol className="steps">
               {STEPS.map(([w, d], i) => (
-                <li key={w}><span className="n">{"一二三四"[i]}</span><span className="w">{w}</span><span className="d">{d}</span></li>
+                <li key={w}><span className="n">{"一二"[i]}</span><span className="w">{w}</span><span className="d">{d}</span></li>
               ))}
-              <li className="end"><span className="n">出盤</span><span className="w">十二宮</span><span className="d">即刻睇到</span></li>
+              <li className="end"><span className="n">出盤</span><span className="w">立即排盤</span><span className="d">十二宮即刻睇到</span></li>
             </ol>
           </div>
         </section>

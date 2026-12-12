@@ -87,3 +87,18 @@ describe("真太陽時", () => {
     expect(r.minutes).toBeGreaterThan(1380);
   });
 });
+
+import { toSolarDate } from "./birth";
+describe("出生日期", () => {
+  const now = new Date("2026-12-12");
+  it("西曆", () => {
+    expect(toSolarDate("solar", "1993", "6", "19", false, now)).toBe("1993-06-19");
+    expect(toSolarDate("solar", "1993", "2", "30", false, now)).toBe("");
+    expect(toSolarDate("solar", "2030", "1", "1", false, now)).toBe("");
+  });
+  it("農曆", () => {
+    expect(toSolarDate("lunar", "1993", "4", "30", false, now)).toBe("1993-06-19");
+    expect(toSolarDate("lunar", "2020", "4", "1", true, now)).toBe("2020-05-23");
+    expect(toSolarDate("lunar", "2021", "4", "1", true, now)).toBe(""); // 2021 冇閏四月
+  });
+});
